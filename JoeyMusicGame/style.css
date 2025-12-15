@@ -1,0 +1,183 @@
+/* 1. 全局重置与背景设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- 背景设置区域 --- */
+body {
+    /* 字体设置：优先使用微软雅黑，没有则用系统默认无衬线字体 */
+    font-family: 'Microsoft YaHei', 'Heiti SC', sans-serif;
+    
+    /* 🔥 背景图片设置 🔥 */
+    /* 请确保你有一张名为 'concert.jpg' 的图片放在同目录或指定路径 */
+    background-image: url('concert.jpg'); 
+    
+    /* 如果没有图片，这里是一个备用的深紫色渐变背景 */
+    /* background: linear-gradient(135deg, #4a0080 0%, #1a1a2e 100%); */
+    
+    /* 背景图片不重复 */
+    background-repeat: no-repeat;
+    
+    /* 背景图片覆盖整个屏幕 */
+    background-size:cover;
+    
+    /* 背景图片居中 */
+    background-attachment: fixed; /* 背景固定，产生视差滚动效果 */
+    
+    /* 文字颜色设为白色，以便在深色背景上阅读 */
+    color: #ffffff;
+    
+    /* 设置文字阴影，防止背景图太花哨看不清文字 */
+    text-shadow: 1px 1px 3px rgba(193, 187, 187, 0.7);
+    
+    /* 最小高度为屏幕的100% */
+    min-height: 100vh;
+    
+    /* 使用弹性布局，让内容垂直居中 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 2. 主容器样式 */
+.container {
+    /* 背景半透明磨砂玻璃效果 */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px); /* 毛玻璃效果，如果浏览器支持 */
+    -webkit-backdrop-filter: blur(10px); 
+    
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(243, 239, 239, 0.2);
+}
+
+/* 3. 标题样式 */
+h1 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: #fff;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: normal;
+}
+
+/* 4. 状态显示区域 */
+#status {
+    font-size: 1.1em;
+    margin: 20px 0;
+    min-height: 2em;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* 5. 输入框样式 */
+#input {
+    padding: 15px;
+    width: 80%;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    text-align: center;
+    margin: 10px 0;
+    outline: none; /* 去除默认聚焦边框 */
+    border: 2px solid transparent; /* 初始无边框 */
+    
+    /* 添加平滑过渡效果 */
+    transition: all 0.3s ease;
+}
+
+/* 输入框聚焦时的样式 */
+#input:focus {
+    border-color: #94a9bf; /* 聚焦时显示蓝色边框 */
+    box-shadow: 0 0 10px rgba(221, 224, 227, 0.5);
+    background-color: rgba(170, 183, 193, 0.9);
+    color: rgb(8, 15, 37);
+}
+
+/* 6. 按钮通用样式 */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* 播放按钮：绿色 */
+#play {
+    background-color: #cbd6da;
+    color: white;
+}
+
+#play:hover {
+    background-color: #52a82e;
+    transform: translateY(-2px);
+}
+
+/* 提交按钮：蓝色 */
+#submit {
+    background-color: #c5d9ec;
+    color: white;
+}
+
+#submit:hover {
+    background-color: #337ecc;
+    transform: translateY(-2px);
+}
+
+/* 按钮禁用状态 */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 7. 记分牌样式 */
+#score {
+    margin-top: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffd700; /* 金色 */
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px 20px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+/* 8. 响应式设计：适配手机 */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    #input {
+        width: 90%;
+        font-size: 0.95em;
+    }
+    
+    button {
+        width: 45%; /* 手机上按钮稍微小一点 */
+    }
+}
